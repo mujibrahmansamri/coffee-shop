@@ -1,0 +1,625 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COFFE WORD | Coffee Shop</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffaf3;
+    color: #382419;
+}
+
+header {
+    background: #28170f;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: #dba56a;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #dba56a;
+}
+
+.hero {
+    min-height: 600px;
+    background:
+    linear-gradient(#0008,#0008),
+    url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1600");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #e8ad72;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #bd7b42;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn:hover {
+    background: #754321;
+}
+
+section {
+    padding: 80px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 40px;
+    color: #613b24;
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: #806a5b;
+}
+
+.about {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.about img {
+    width: 48%;
+    border-radius: 15px;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text h2 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.menu {
+    background: #f1e6d8;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 25px;
+}
+
+.menu-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 25px;
+    box-shadow: 0 5px 15px #0001;
+    transition: .3s;
+}
+
+.menu-card:hover {
+    transform: translateY(-10px);
+}
+
+.menu-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.menu-card h3 {
+    font-size: 23px;
+    margin: 18px 0 10px;
+}
+
+.menu-card p {
+    color: #806a5b;
+    margin: 10px;
+}
+
+.price {
+    color: #a45d27;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 15px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 25px;
+    text-align: center;
+}
+
+.feature {
+    padding: 30px;
+    background: #f5e9dc;
+    border-radius: 15px;
+}
+
+.feature h3 {
+    margin: 15px;
+}
+
+.feature .emoji {
+    font-size: 45px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 15px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.offer {
+    text-align: center;
+    background:
+    linear-gradient(#28170fdd,#28170fdd),
+    url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200");
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.offer h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.offer p {
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+.contact {
+    background: #f1e6d8;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.contact-info p {
+    margin: 20px 0;
+    line-height: 1.7;
+}
+
+form {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+footer {
+    background: #28170f;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer h2 {
+    color: #dba56a;
+    margin-bottom: 15px;
+}
+
+footer p {
+    margin: 10px;
+}
+
+@media(max-width:768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .about {
+        flex-direction: column;
+    }
+
+    .about img {
+        width: 100%;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">☕ COFFE WORD</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME SECTION -->
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Welcome To <span>COFFE WORD</span></h1>
+
+        <p>
+        Discover the perfect taste of coffee.
+        Fresh coffee, beautiful moments and
+        unforgettable experiences.
+        </p>
+
+        <a href="#menu" class="btn">Explore Our Menu</a>
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+    <div class="about">
+
+        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900"
+        alt="Coffee Shop">
+
+        <div class="about-text">
+            <h2>About COFFE WORD</h2>
+
+            <p>
+            Welcome to COFFE WORD, your favourite
+            place for delicious coffee and relaxing
+            moments.
+            </p>
+
+            <p>
+            We believe that every cup of coffee
+            should bring happiness. Our coffee is
+            prepared with care, passion and fresh
+            ingredients.
+            </p>
+
+            <p>
+            Visit us with your friends and family.
+            Enjoy the wonderful taste of coffee.
+            </p>
+
+            <a href="#contact" class="btn">Contact Us</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- MENU SECTION -->
+
+<section class="menu" id="menu">
+
+    <div class="section-title">
+        <h2>Our Coffee Menu</h2>
+        <p>Choose your favourite coffee</p>
+    </div>
+
+    <div class="menu-grid">
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600">
+            <h3>Cappuccino</h3>
+            <p>Rich espresso with creamy milk foam.</p>
+            <div class="price">Rs. 650</div>
+            <button class="btn" onclick="order('Cappuccino')">Order Now</button>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600">
+            <h3>Latte</h3>
+            <p>Smooth coffee with steamed milk.</p>
+            <div class="price">Rs. 700</div>
+            <button class="btn" onclick="order('Latte')">Order Now</button>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=600">
+            <h3>Espresso</h3>
+            <p>Strong and delicious classic coffee.</p>
+            <div class="price">Rs. 500</div>
+            <button class="btn" onclick="order('Espresso')">Order Now</button>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600">
+            <h3>Iced Coffee</h3>
+            <p>Cold and refreshing coffee.</p>
+            <div class="price">Rs. 750</div>
+            <button class="btn" onclick="order('Iced Coffee')">Order Now</button>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=600">
+            <h3>Mocha</h3>
+            <p>Chocolate flavour with fresh coffee.</p>
+            <div class="price">Rs. 800</div>
+            <button class="btn" onclick="order('Mocha')">Order Now</button>
+        </div>
+
+        <div class="menu-card">
+            <img src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=600">
+            <h3>Americano</h3>
+            <p>Classic coffee with hot water.</p>
+            <div class="price">Rs. 550</div>
+            <button class="btn" onclick="order('Americano')">Order Now</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- FEATURES -->
+
+<section>
+    <div class="section-title">
+        <h2>Why Choose Us?</h2>
+        <p>We make every coffee moment special.</p>
+    </div>
+
+    <div class="features">
+
+        <div class="feature">
+            <div class="emoji">☕</div>
+            <h3>Fresh Coffee</h3>
+            <p>Freshly prepared coffee every day.</p>
+        </div>
+
+        <div class="feature">
+            <div class="emoji">❤️</div>
+            <h3>Best Quality</h3>
+            <p>Quality ingredients and great taste.</p>
+        </div>
+
+        <div class="feature">
+            <div class="emoji">🌿</div>
+            <h3>Fresh Ingredients</h3>
+            <p>Carefully selected coffee ingredients.</p>
+        </div>
+
+        <div class="feature">
+            <div class="emoji">😊</div>
+            <h3>Friendly Service</h3>
+            <p>Enjoy a comfortable coffee experience.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+    <div class="section-title">
+        <h2>Our Coffee Gallery</h2>
+        <p>Beautiful coffee moments</p>
+    </div>
+
+    <div class="gallery-grid">
+
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600">
+        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600">
+        <img src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?w=600">
+
+    </div>
+</section>
+
+<!-- SPECIAL OFFER -->
+
+<section class="offer">
+    <h2>Special Coffee Moments!</h2>
+    <p>Good Coffee. Good Mood. Great Day.</p>
+    <a href="#menu" class="btn">Order Your Coffee</a>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>We would love to hear from you.</p>
+    </div>
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+            <h2>COFFE WORD</h2>
+
+            <p>📍 Address: Add Your Shop Address</p>
+            <p>📞 Phone: Add Your Phone Number</p>
+            <p>✉️ Email: coffeword@gmail.com</p>
+            <p>🕒 Opening Hours: 8.00 AM - 10.00 PM</p>
+
+            <p>
+            Come and enjoy your favourite coffee
+            with us!
+            </p>
+        </div>
+
+        <form id="contactForm">
+            <h2>Send Us A Message</h2>
+
+            <input type="text" id="name"
+            placeholder="Your Name" required>
+
+            <input type="email" id="email"
+            placeholder="Your Email" required>
+
+            <input type="text" id="subject"
+            placeholder="Subject" required>
+
+            <textarea id="message"
+            placeholder="Your Message" required></textarea>
+
+            <button type="submit" class="btn">
+                Send Message
+            </button>
+        </form>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h2>☕ COFFE WORD</h2>
+
+    <p>Fresh Coffee | Happy Moments</p>
+
+    <p>Thank you for visiting our coffee shop.</p>
+
+    <p>© 2026 COFFE WORD. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// COFFEE ORDER FUNCTION
+
+function order(coffeeName) {
+    alert("Thank you for choosing COFFE WORD! Your selection: " + coffeeName);
+}
+
+// CONTACT FORM
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let subject = document.getElementById("subject").value;
+    let message = document.getElementById("message").value;
+
+    alert(
+        "Thank you " + name +
+        "! Your message has been received in this demo."
+    );
+
+    this.reset();
+});
+
+// SMOOTH SCROLL
+
+document.querySelectorAll('nav a').forEach(function(link) {
+
+    link.addEventListener('click', function() {
+        console.log("Navigation clicked");
+    });
+
+});
+
+console.log("Welcome to COFFE WORD Website!");
+
+</script>
+
+</body>
+</html>
