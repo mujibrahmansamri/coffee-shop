@@ -272,6 +272,11 @@ input, textarea {
     font-size: 15px;
 }
 
+form [role="status"] {
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
 textarea {
     height: 120px;
     resize: vertical;
@@ -535,7 +540,7 @@ footer p {
 
             <p>📍 Address: Add Your Shop Address</p>
             <p>📞 Phone: 0757284984
-            <p>✉️ Email: coffeword@gmail.com</p>
+            <p>✉️ Email: <a href="mailto:mhdsamri19@gmail.com">mhdsamri19@gmail.com</a></p>
             <p>🕒 Opening Hours: 8.00 AM - 10.00 PM</p>
 
             <p>
@@ -546,22 +551,24 @@ footer p {
 
         <form id="contactForm">
             <h2>Send Us A Message</h2>
+            <input type="hidden" name="access_key" value="aea18ca6-5a68-4bf4-8dc2-1e7d61373eb6">
 
-            <input type="text" id="name"
+            <input type="text" id="name" name="name"
             placeholder="Your Name" required>
 
-            <input type="email" id="email"
+            <input type="email" id="email" name="email"
             placeholder="Your Email" required>
 
-            <input type="text" id="subject"
+            <input type="text" id="subject" name="subject"
             placeholder="Subject" required>
 
-            <textarea id="message"
+            <textarea id="message" name="message"
             placeholder="Your Message" required></textarea>
 
             <button type="submit" class="btn">
                 Send Message
             </button>
+            <p id="contactStatus" role="status" aria-live="polite"></p>
         </form>
 
     </div>
@@ -590,21 +597,42 @@ function order(coffeeName) {
 // CONTACT FORM
 
 document.getElementById("contactForm")
-.addEventListener("submit", function(event) {
-
+.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    let name = document.getElementById("name").value;
-    let email = document.getElementById("email").value;
-    let subject = document.getElementById("subject").value;
-    let message = document.getElementById("message").value;
+    const form = this;
+    const submitButton = form.querySelector('button[type="submit"]');
+    const status = document.getElementById("contactStatus");
+    const originalButtonText = submitButton.textContent;
 
-    alert(
-        "Thank you " + name +
-        "! Your message has been received in this demo."
-    );
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
+    status.textContent = "Sending your message...";
 
-    this.reset();
+    try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        });
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "The form service could not send your message.");
+        }
+
+        status.textContent = "Your message was sent successfully. Thank you!";
+        form.reset();
+    } catch (error) {
+        console.error("Contact form submission failed:", error);
+        status.textContent = "Sorry, your message could not be sent. " + error.message;
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText;
+    }
 });
 
 // SMOOTH SCROLL
